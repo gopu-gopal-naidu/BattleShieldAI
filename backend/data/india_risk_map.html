@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_587ba974ec5d8dbbc49597c343c890f0 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="
+        position: fixed;
+        top: 10px; left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;
+        background-color: rgba(0,0,0,0.8);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: bold;
+        font-family: Arial;
+        border: 1px solid #444;
+    ">
+        BATTLE SHIELD AI — India Border Risk Zone Map
+    </div>
+    
+    
+    <div style="
+        position: fixed;
+        bottom: 30px; right: 20px;
+        z-index: 9999;
+        background-color: rgba(0,0,0,0.85);
+        color: white;
+        padding: 14px 18px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-family: Arial;
+        border: 1px solid #444;
+        line-height: 2;
+    ">
+        <b>ZONE LEGEND</b><br>
+        <span style="color:#FF4444;">&#9632;</span> DANGER ZONE  — Red<br>
+        <span style="color:#FFA500;">&#9632;</span> MEDIUM ZONE  — Yellow<br>
+        <span style="color:#00CC44;">&#9632;</span> SAFE ZONE    — Green<br>
+        <hr style="border-color:#444; margin:6px 0;">
+        <small>Circle = Radius in KM</small>
+    </div>
+    
+    
+            <div class="folium-map" id="map_587ba974ec5d8dbbc49597c343c890f0" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_587ba974ec5d8dbbc49597c343c890f0 = L.map(
+                "map_587ba974ec5d8dbbc49597c343c890f0",
+                {
+                    center: [20.5937, 78.9629],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_7c16f337f94305449c8daf54e76fee43 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_7c16f337f94305449c8daf54e76fee43.addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+            var circle_306ae90b64bee50034508fb3b440c55e = L.circle(
+                [35.4213, 76.9524],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.25, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 50000, "stroke": true, "weight": 2}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+        var popup_0bac02dd4d56472dba9e4918b6dca0c0 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_189063eff10901d3060e2ad2ad3ede8c = $(`<div id="html_189063eff10901d3060e2ad2ad3ede8c" style="width: 100.0%; height: 100.0%;">                 <div style='font-family:Arial; min-width:200px;'>                     <b style='font-size:14px;'>Siachen Glacier - Pakistan Border</b><br>                     <hr style='margin:4px 0;'>                     <b>Risk Level:</b>                     <span style='color:red;'>                         DANGER ZONE                     </span><br>                     <b>Radius:</b> 50 KM<br>                     <b>Details:</b> High conflict zone - Heavy military presence                 </div>                 </div>`)[0];
+                popup_0bac02dd4d56472dba9e4918b6dca0c0.setContent(html_189063eff10901d3060e2ad2ad3ede8c);
+            
+        
+
+        circle_306ae90b64bee50034508fb3b440c55e.bindPopup(popup_0bac02dd4d56472dba9e4918b6dca0c0)
+        ;
+
+        
+    
+    
+            var marker_f33c3070c946528424100d2e3c2721b2 = L.marker(
+                [35.4213, 76.9524],
+                {
+}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+            var icon_4756a1d62da7c24611fe720a31c71d02 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9e37b165c173804c314e1fa2e04e2735 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_21cbe6b8fc6b915cb5d80679e382c283 = $(`<div id="html_21cbe6b8fc6b915cb5d80679e382c283" style="width: 100.0%; height: 100.0%;">Siachen Glacier - Pakistan Border</div>`)[0];
+                popup_9e37b165c173804c314e1fa2e04e2735.setContent(html_21cbe6b8fc6b915cb5d80679e382c283);
+            
+        
+
+        marker_f33c3070c946528424100d2e3c2721b2.bindPopup(popup_9e37b165c173804c314e1fa2e04e2735)
+        ;
+
+        
+    
+    
+            marker_f33c3070c946528424100d2e3c2721b2.bindTooltip(
+                `<div>
+                     Siachen Glacier - Pakistan Border — DANGER ZONE
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f33c3070c946528424100d2e3c2721b2.setIcon(icon_4756a1d62da7c24611fe720a31c71d02);
+            
+    
+            var circle_0df936c6cd7ab1645767ea8ccbfdb241 = L.circle(
+                [31.6042, 74.5722],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.25, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 30000, "stroke": true, "weight": 2}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+        var popup_bb3e68373ee9a0d7fb56ce02b66ccb75 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_b267fd5af44fa424b6daf38e5a8302c1 = $(`<div id="html_b267fd5af44fa424b6daf38e5a8302c1" style="width: 100.0%; height: 100.0%;">                 <div style='font-family:Arial; min-width:200px;'>                     <b style='font-size:14px;'>Wagah Border - Punjab</b><br>                     <hr style='margin:4px 0;'>                     <b>Risk Level:</b>                     <span style='color:red;'>                         DANGER ZONE                     </span><br>                     <b>Radius:</b> 30 KM<br>                     <b>Details:</b> Active border crossing - High alert                 </div>                 </div>`)[0];
+                popup_bb3e68373ee9a0d7fb56ce02b66ccb75.setContent(html_b267fd5af44fa424b6daf38e5a8302c1);
+            
+        
+
+        circle_0df936c6cd7ab1645767ea8ccbfdb241.bindPopup(popup_bb3e68373ee9a0d7fb56ce02b66ccb75)
+        ;
+
+        
+    
+    
+            var marker_1bd59e8abb5a3cb11bab0a1c21232968 = L.marker(
+                [31.6042, 74.5722],
+                {
+}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+            var icon_811a7f3c897d0c5ebd1d547c69a811cb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2501e577dcf6b4225b21efec9fa4b8dd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_de75413b4c315f6c5c77c71cf293bbf8 = $(`<div id="html_de75413b4c315f6c5c77c71cf293bbf8" style="width: 100.0%; height: 100.0%;">Wagah Border - Punjab</div>`)[0];
+                popup_2501e577dcf6b4225b21efec9fa4b8dd.setContent(html_de75413b4c315f6c5c77c71cf293bbf8);
+            
+        
+
+        marker_1bd59e8abb5a3cb11bab0a1c21232968.bindPopup(popup_2501e577dcf6b4225b21efec9fa4b8dd)
+        ;
+
+        
+    
+    
+            marker_1bd59e8abb5a3cb11bab0a1c21232968.bindTooltip(
+                `<div>
+                     Wagah Border - Punjab — DANGER ZONE
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1bd59e8abb5a3cb11bab0a1c21232968.setIcon(icon_811a7f3c897d0c5ebd1d547c69a811cb);
+            
+    
+            var circle_7be52cf7def4f6c875642b49abccc329 = L.circle(
+                [27.0238, 70.912],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFA500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 60000, "stroke": true, "weight": 2}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+        var popup_2f14617cda1b8fa550c5e9f8eb85b05e = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_c5c34a88130ff94bcc13e18c6fe4a643 = $(`<div id="html_c5c34a88130ff94bcc13e18c6fe4a643" style="width: 100.0%; height: 100.0%;">                 <div style='font-family:Arial; min-width:200px;'>                     <b style='font-size:14px;'>Rajasthan Desert Border</b><br>                     <hr style='margin:4px 0;'>                     <b>Risk Level:</b>                     <span style='color:orange;'>                         MEDIUM ZONE                     </span><br>                     <b>Radius:</b> 60 KM<br>                     <b>Details:</b> Desert border - Medium surveillance                 </div>                 </div>`)[0];
+                popup_2f14617cda1b8fa550c5e9f8eb85b05e.setContent(html_c5c34a88130ff94bcc13e18c6fe4a643);
+            
+        
+
+        circle_7be52cf7def4f6c875642b49abccc329.bindPopup(popup_2f14617cda1b8fa550c5e9f8eb85b05e)
+        ;
+
+        
+    
+    
+            var marker_cd9c504664ba43ae14bdcf7345a41925 = L.marker(
+                [27.0238, 70.912],
+                {
+}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+            var icon_95bac68e4a8edf105febf47e4175f210 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6fdb796c3c2fba813f16ddc5d674785f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ad80a24969a4b37e6cd5efa6431b2b7f = $(`<div id="html_ad80a24969a4b37e6cd5efa6431b2b7f" style="width: 100.0%; height: 100.0%;">Rajasthan Desert Border</div>`)[0];
+                popup_6fdb796c3c2fba813f16ddc5d674785f.setContent(html_ad80a24969a4b37e6cd5efa6431b2b7f);
+            
+        
+
+        marker_cd9c504664ba43ae14bdcf7345a41925.bindPopup(popup_6fdb796c3c2fba813f16ddc5d674785f)
+        ;
+
+        
+    
+    
+            marker_cd9c504664ba43ae14bdcf7345a41925.bindTooltip(
+                `<div>
+                     Rajasthan Desert Border — MEDIUM ZONE
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cd9c504664ba43ae14bdcf7345a41925.setIcon(icon_95bac68e4a8edf105febf47e4175f210);
+            
+    
+            var circle_c59483e99f12eb76b6e4d1fa334b07ab = L.circle(
+                [23.7337, 68.932],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFA500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 40000, "stroke": true, "weight": 2}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+        var popup_95d17a7438b864b4bf09c7498d0632bf = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_b8b5dd9ddb2d28ae5ac125c744364863 = $(`<div id="html_b8b5dd9ddb2d28ae5ac125c744364863" style="width: 100.0%; height: 100.0%;">                 <div style='font-family:Arial; min-width:200px;'>                     <b style='font-size:14px;'>Gujarat Kutch Border</b><br>                     <hr style='margin:4px 0;'>                     <b>Risk Level:</b>                     <span style='color:orange;'>                         MEDIUM ZONE                     </span><br>                     <b>Radius:</b> 40 KM<br>                     <b>Details:</b> Coastal border zone - Medium alert                 </div>                 </div>`)[0];
+                popup_95d17a7438b864b4bf09c7498d0632bf.setContent(html_b8b5dd9ddb2d28ae5ac125c744364863);
+            
+        
+
+        circle_c59483e99f12eb76b6e4d1fa334b07ab.bindPopup(popup_95d17a7438b864b4bf09c7498d0632bf)
+        ;
+
+        
+    
+    
+            var marker_bb209209867d7a6dd56c1e7d212e019f = L.marker(
+                [23.7337, 68.932],
+                {
+}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+            var icon_214d1d6b9bfd112682264f011dbd2c58 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_66a08769183756d777319c2ba9285529 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_eed362fde8e76f27febe076deecb3e34 = $(`<div id="html_eed362fde8e76f27febe076deecb3e34" style="width: 100.0%; height: 100.0%;">Gujarat Kutch Border</div>`)[0];
+                popup_66a08769183756d777319c2ba9285529.setContent(html_eed362fde8e76f27febe076deecb3e34);
+            
+        
+
+        marker_bb209209867d7a6dd56c1e7d212e019f.bindPopup(popup_66a08769183756d777319c2ba9285529)
+        ;
+
+        
+    
+    
+            marker_bb209209867d7a6dd56c1e7d212e019f.bindTooltip(
+                `<div>
+                     Gujarat Kutch Border — MEDIUM ZONE
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bb209209867d7a6dd56c1e7d212e019f.setIcon(icon_214d1d6b9bfd112682264f011dbd2c58);
+            
+    
+            var circle_04303da20f55861d90fa3c38549704c1 = L.circle(
+                [34.68, 78.15],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.25, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 80000, "stroke": true, "weight": 2}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+        var popup_84505b1a05ad1460a91e284bc778a140 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_dd092375263a00dab5691503c1988bff = $(`<div id="html_dd092375263a00dab5691503c1988bff" style="width: 100.0%; height: 100.0%;">                 <div style='font-family:Arial; min-width:200px;'>                     <b style='font-size:14px;'>Galwan Valley - China Border</b><br>                     <hr style='margin:4px 0;'>                     <b>Risk Level:</b>                     <span style='color:red;'>                         DANGER ZONE                     </span><br>                     <b>Radius:</b> 80 KM<br>                     <b>Details:</b> LAC conflict zone - Extreme danger                 </div>                 </div>`)[0];
+                popup_84505b1a05ad1460a91e284bc778a140.setContent(html_dd092375263a00dab5691503c1988bff);
+            
+        
+
+        circle_04303da20f55861d90fa3c38549704c1.bindPopup(popup_84505b1a05ad1460a91e284bc778a140)
+        ;
+
+        
+    
+    
+            var marker_83efcdcd85ecf0202281e3061338edfb = L.marker(
+                [34.68, 78.15],
+                {
+}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+            var icon_12781bdfeb72e848c4c43460d7d5019e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7776cad0ccc0eaa794a71093530bd62a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2240f7c626fa6b749fb7d54806d86430 = $(`<div id="html_2240f7c626fa6b749fb7d54806d86430" style="width: 100.0%; height: 100.0%;">Galwan Valley - China Border</div>`)[0];
+                popup_7776cad0ccc0eaa794a71093530bd62a.setContent(html_2240f7c626fa6b749fb7d54806d86430);
+            
+        
+
+        marker_83efcdcd85ecf0202281e3061338edfb.bindPopup(popup_7776cad0ccc0eaa794a71093530bd62a)
+        ;
+
+        
+    
+    
+            marker_83efcdcd85ecf0202281e3061338edfb.bindTooltip(
+                `<div>
+                     Galwan Valley - China Border — DANGER ZONE
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_83efcdcd85ecf0202281e3061338edfb.setIcon(icon_12781bdfeb72e848c4c43460d7d5019e);
+            
+    
+            var circle_3d18d9fdc8d8048d8e94c0ff84d7d515 = L.circle(
+                [27.25, 89.0833],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.25, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 45000, "stroke": true, "weight": 2}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+        var popup_c174b18dd2e95ac04efa49ab13a99769 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_437d8e280128f210c8be29b5840017bc = $(`<div id="html_437d8e280128f210c8be29b5840017bc" style="width: 100.0%; height: 100.0%;">                 <div style='font-family:Arial; min-width:200px;'>                     <b style='font-size:14px;'>Doklam Plateau - China Border</b><br>                     <hr style='margin:4px 0;'>                     <b>Risk Level:</b>                     <span style='color:red;'>                         DANGER ZONE                     </span><br>                     <b>Radius:</b> 45 KM<br>                     <b>Details:</b> Active standoff zone - High risk                 </div>                 </div>`)[0];
+                popup_c174b18dd2e95ac04efa49ab13a99769.setContent(html_437d8e280128f210c8be29b5840017bc);
+            
+        
+
+        circle_3d18d9fdc8d8048d8e94c0ff84d7d515.bindPopup(popup_c174b18dd2e95ac04efa49ab13a99769)
+        ;
+
+        
+    
+    
+            var marker_7d786ad79b9aedb3094b27f5e2440179 = L.marker(
+                [27.25, 89.0833],
+                {
+}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+            var icon_62c66d401e59a842332629bee0387d21 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c1cf608af49f92c5979817e756bf7eda = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_27e2f55667a8b36d4a93d7a353b109f7 = $(`<div id="html_27e2f55667a8b36d4a93d7a353b109f7" style="width: 100.0%; height: 100.0%;">Doklam Plateau - China Border</div>`)[0];
+                popup_c1cf608af49f92c5979817e756bf7eda.setContent(html_27e2f55667a8b36d4a93d7a353b109f7);
+            
+        
+
+        marker_7d786ad79b9aedb3094b27f5e2440179.bindPopup(popup_c1cf608af49f92c5979817e756bf7eda)
+        ;
+
+        
+    
+    
+            marker_7d786ad79b9aedb3094b27f5e2440179.bindTooltip(
+                `<div>
+                     Doklam Plateau - China Border — DANGER ZONE
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7d786ad79b9aedb3094b27f5e2440179.setIcon(icon_62c66d401e59a842332629bee0387d21);
+            
+    
+            var circle_10387caa8f1b84e897c40414ec30e935 = L.circle(
+                [27.9, 93.6],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFA500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 70000, "stroke": true, "weight": 2}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+        var popup_e8c87d91518fbc4f9095d22bf973077e = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_c8b2932ee8d7b2e14662bba04d6de158 = $(`<div id="html_c8b2932ee8d7b2e14662bba04d6de158" style="width: 100.0%; height: 100.0%;">                 <div style='font-family:Arial; min-width:200px;'>                     <b style='font-size:14px;'>Arunachal Pradesh Border</b><br>                     <hr style='margin:4px 0;'>                     <b>Risk Level:</b>                     <span style='color:orange;'>                         MEDIUM ZONE                     </span><br>                     <b>Radius:</b> 70 KM<br>                     <b>Details:</b> Disputed territory - Medium alert                 </div>                 </div>`)[0];
+                popup_e8c87d91518fbc4f9095d22bf973077e.setContent(html_c8b2932ee8d7b2e14662bba04d6de158);
+            
+        
+
+        circle_10387caa8f1b84e897c40414ec30e935.bindPopup(popup_e8c87d91518fbc4f9095d22bf973077e)
+        ;
+
+        
+    
+    
+            var marker_8b654b0aced7bac5596f760904039826 = L.marker(
+                [27.9, 93.6],
+                {
+}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+            var icon_211847259b650de85322a6db4edaed0f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bb14fd3a341a62a7a63bde5022d9273a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fbf76278156eda51ea38bcda43c3e331 = $(`<div id="html_fbf76278156eda51ea38bcda43c3e331" style="width: 100.0%; height: 100.0%;">Arunachal Pradesh Border</div>`)[0];
+                popup_bb14fd3a341a62a7a63bde5022d9273a.setContent(html_fbf76278156eda51ea38bcda43c3e331);
+            
+        
+
+        marker_8b654b0aced7bac5596f760904039826.bindPopup(popup_bb14fd3a341a62a7a63bde5022d9273a)
+        ;
+
+        
+    
+    
+            marker_8b654b0aced7bac5596f760904039826.bindTooltip(
+                `<div>
+                     Arunachal Pradesh Border — MEDIUM ZONE
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8b654b0aced7bac5596f760904039826.setIcon(icon_211847259b650de85322a6db4edaed0f);
+            
+    
+            var circle_dcf88f335f00f8138fd991e7efcf16c0 = L.circle(
+                [35.1, 79.5],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.25, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 90000, "stroke": true, "weight": 2}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+        var popup_8a623d3639ca9fff9acd4622826ae6c3 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_d5d988f884de57546b904e94c605cc64 = $(`<div id="html_d5d988f884de57546b904e94c605cc64" style="width: 100.0%; height: 100.0%;">                 <div style='font-family:Arial; min-width:200px;'>                     <b style='font-size:14px;'>Aksai Chin - Ladakh</b><br>                     <hr style='margin:4px 0;'>                     <b>Risk Level:</b>                     <span style='color:red;'>                         DANGER ZONE                     </span><br>                     <b>Radius:</b> 90 KM<br>                     <b>Details:</b> Occupied territory - Critical zone                 </div>                 </div>`)[0];
+                popup_8a623d3639ca9fff9acd4622826ae6c3.setContent(html_d5d988f884de57546b904e94c605cc64);
+            
+        
+
+        circle_dcf88f335f00f8138fd991e7efcf16c0.bindPopup(popup_8a623d3639ca9fff9acd4622826ae6c3)
+        ;
+
+        
+    
+    
+            var marker_367e9904d495c130fb470eb1d8e43f33 = L.marker(
+                [35.1, 79.5],
+                {
+}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+            var icon_e5ee9532e06853fa336d10d35346a853 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8a6583746de6b1783f1656997159005d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b2d78891472447626747552838bb8221 = $(`<div id="html_b2d78891472447626747552838bb8221" style="width: 100.0%; height: 100.0%;">Aksai Chin - Ladakh</div>`)[0];
+                popup_8a6583746de6b1783f1656997159005d.setContent(html_b2d78891472447626747552838bb8221);
+            
+        
+
+        marker_367e9904d495c130fb470eb1d8e43f33.bindPopup(popup_8a6583746de6b1783f1656997159005d)
+        ;
+
+        
+    
+    
+            marker_367e9904d495c130fb470eb1d8e43f33.bindTooltip(
+                `<div>
+                     Aksai Chin - Ladakh — DANGER ZONE
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_367e9904d495c130fb470eb1d8e43f33.setIcon(icon_e5ee9532e06853fa336d10d35346a853);
+            
+    
+            var circle_b6f9ea84c702efeae3d46996725a614f = L.circle(
+                [24.25, 94.2667],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFA500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 35000, "stroke": true, "weight": 2}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+        var popup_06dc862d3ffd5172f98bb66a66985bf6 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_105ee6eea6d706424b346cba7e04ed9b = $(`<div id="html_105ee6eea6d706424b346cba7e04ed9b" style="width: 100.0%; height: 100.0%;">                 <div style='font-family:Arial; min-width:200px;'>                     <b style='font-size:14px;'>Moreh - Myanmar Border</b><br>                     <hr style='margin:4px 0;'>                     <b>Risk Level:</b>                     <span style='color:orange;'>                         MEDIUM ZONE                     </span><br>                     <b>Radius:</b> 35 KM<br>                     <b>Details:</b> Insurgency risk - Medium alert                 </div>                 </div>`)[0];
+                popup_06dc862d3ffd5172f98bb66a66985bf6.setContent(html_105ee6eea6d706424b346cba7e04ed9b);
+            
+        
+
+        circle_b6f9ea84c702efeae3d46996725a614f.bindPopup(popup_06dc862d3ffd5172f98bb66a66985bf6)
+        ;
+
+        
+    
+    
+            var marker_a85f4f2eae971622e3c3a227bf5a39d7 = L.marker(
+                [24.25, 94.2667],
+                {
+}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+            var icon_12bfebf7df97e404157305ad432d72cf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_50eb0cf4f823f7ae449ebbe7c4e339dc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_643d65d98c20557651d4e1e239e0cfa8 = $(`<div id="html_643d65d98c20557651d4e1e239e0cfa8" style="width: 100.0%; height: 100.0%;">Moreh - Myanmar Border</div>`)[0];
+                popup_50eb0cf4f823f7ae449ebbe7c4e339dc.setContent(html_643d65d98c20557651d4e1e239e0cfa8);
+            
+        
+
+        marker_a85f4f2eae971622e3c3a227bf5a39d7.bindPopup(popup_50eb0cf4f823f7ae449ebbe7c4e339dc)
+        ;
+
+        
+    
+    
+            marker_a85f4f2eae971622e3c3a227bf5a39d7.bindTooltip(
+                `<div>
+                     Moreh - Myanmar Border — MEDIUM ZONE
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a85f4f2eae971622e3c3a227bf5a39d7.setIcon(icon_12bfebf7df97e404157305ad432d72cf);
+            
+    
+            var circle_ebcd0162d4207ea5e890522b29e86b86 = L.circle(
+                [22.75, 93.0],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFA500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 40000, "stroke": true, "weight": 2}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+        var popup_8de60bced77162e65202574479c8ff49 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_82614da4415928820b6f7545233b1dc6 = $(`<div id="html_82614da4415928820b6f7545233b1dc6" style="width: 100.0%; height: 100.0%;">                 <div style='font-family:Arial; min-width:200px;'>                     <b style='font-size:14px;'>Mizoram Myanmar Border</b><br>                     <hr style='margin:4px 0;'>                     <b>Risk Level:</b>                     <span style='color:orange;'>                         MEDIUM ZONE                     </span><br>                     <b>Radius:</b> 40 KM<br>                     <b>Details:</b> Porous border - Smuggling risk                 </div>                 </div>`)[0];
+                popup_8de60bced77162e65202574479c8ff49.setContent(html_82614da4415928820b6f7545233b1dc6);
+            
+        
+
+        circle_ebcd0162d4207ea5e890522b29e86b86.bindPopup(popup_8de60bced77162e65202574479c8ff49)
+        ;
+
+        
+    
+    
+            var marker_902e41602f7daa0e905df4666a46998d = L.marker(
+                [22.75, 93.0],
+                {
+}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+            var icon_025c9246e6ed03cc68daae4c54f21929 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8c6ff2d2c0f667a534677fd853e32a03 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9cc6ae7574a51ab0aeb3aeff12425932 = $(`<div id="html_9cc6ae7574a51ab0aeb3aeff12425932" style="width: 100.0%; height: 100.0%;">Mizoram Myanmar Border</div>`)[0];
+                popup_8c6ff2d2c0f667a534677fd853e32a03.setContent(html_9cc6ae7574a51ab0aeb3aeff12425932);
+            
+        
+
+        marker_902e41602f7daa0e905df4666a46998d.bindPopup(popup_8c6ff2d2c0f667a534677fd853e32a03)
+        ;
+
+        
+    
+    
+            marker_902e41602f7daa0e905df4666a46998d.bindTooltip(
+                `<div>
+                     Mizoram Myanmar Border — MEDIUM ZONE
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_902e41602f7daa0e905df4666a46998d.setIcon(icon_025c9246e6ed03cc68daae4c54f21929);
+            
+    
+            var circle_13ebc68081d119e651c477621016954a = L.circle(
+                [9.2876, 79.3129],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00AA00", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 50000, "stroke": true, "weight": 2}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+        var popup_3aecb5d4fd4f76eb6a94eab4bf490ec7 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_aabb0f27605b5f61004783dfaa185d13 = $(`<div id="html_aabb0f27605b5f61004783dfaa185d13" style="width: 100.0%; height: 100.0%;">                 <div style='font-family:Arial; min-width:200px;'>                     <b style='font-size:14px;'>Rameswaram - Sri Lanka</b><br>                     <hr style='margin:4px 0;'>                     <b>Risk Level:</b>                     <span style='color:green;'>                         SAFE ZONE                     </span><br>                     <b>Radius:</b> 50 KM<br>                     <b>Details:</b> Peaceful maritime border                 </div>                 </div>`)[0];
+                popup_3aecb5d4fd4f76eb6a94eab4bf490ec7.setContent(html_aabb0f27605b5f61004783dfaa185d13);
+            
+        
+
+        circle_13ebc68081d119e651c477621016954a.bindPopup(popup_3aecb5d4fd4f76eb6a94eab4bf490ec7)
+        ;
+
+        
+    
+    
+            var marker_b9fbdd8978f35f24b0b907b202734309 = L.marker(
+                [9.2876, 79.3129],
+                {
+}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+            var icon_f2d5589acdf71f62d9ef699ce0ac8cfe = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_931998b96c16704138e076a1a2a00b04 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_30ee04b558b0d0a59320988a634867c8 = $(`<div id="html_30ee04b558b0d0a59320988a634867c8" style="width: 100.0%; height: 100.0%;">Rameswaram - Sri Lanka</div>`)[0];
+                popup_931998b96c16704138e076a1a2a00b04.setContent(html_30ee04b558b0d0a59320988a634867c8);
+            
+        
+
+        marker_b9fbdd8978f35f24b0b907b202734309.bindPopup(popup_931998b96c16704138e076a1a2a00b04)
+        ;
+
+        
+    
+    
+            marker_b9fbdd8978f35f24b0b907b202734309.bindTooltip(
+                `<div>
+                     Rameswaram - Sri Lanka — SAFE ZONE
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b9fbdd8978f35f24b0b907b202734309.setIcon(icon_f2d5589acdf71f62d9ef699ce0ac8cfe);
+            
+    
+            var circle_4138843e1b00f69cf83b2889b3171ff3 = L.circle(
+                [18.922, 72.8347],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFA500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 40000, "stroke": true, "weight": 2}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+        var popup_592569ea53b0d2d5007dead690f0f8a4 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_8529f17171c24ac7fa0aed5dd416de6f = $(`<div id="html_8529f17171c24ac7fa0aed5dd416de6f" style="width: 100.0%; height: 100.0%;">                 <div style='font-family:Arial; min-width:200px;'>                     <b style='font-size:14px;'>Mumbai Coastal Zone</b><br>                     <hr style='margin:4px 0;'>                     <b>Risk Level:</b>                     <span style='color:orange;'>                         MEDIUM ZONE                     </span><br>                     <b>Radius:</b> 40 KM<br>                     <b>Details:</b> Maritime surveillance zone                 </div>                 </div>`)[0];
+                popup_592569ea53b0d2d5007dead690f0f8a4.setContent(html_8529f17171c24ac7fa0aed5dd416de6f);
+            
+        
+
+        circle_4138843e1b00f69cf83b2889b3171ff3.bindPopup(popup_592569ea53b0d2d5007dead690f0f8a4)
+        ;
+
+        
+    
+    
+            var marker_db4ba00d9ddd4eff00f300c25023830f = L.marker(
+                [18.922, 72.8347],
+                {
+}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+            var icon_ccd47c9a117c08d84a60cf106f411eb5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dff734afea90937b0996133c078b263b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5c1cf6ca3b081c0d85e8e8ffba62ce4e = $(`<div id="html_5c1cf6ca3b081c0d85e8e8ffba62ce4e" style="width: 100.0%; height: 100.0%;">Mumbai Coastal Zone</div>`)[0];
+                popup_dff734afea90937b0996133c078b263b.setContent(html_5c1cf6ca3b081c0d85e8e8ffba62ce4e);
+            
+        
+
+        marker_db4ba00d9ddd4eff00f300c25023830f.bindPopup(popup_dff734afea90937b0996133c078b263b)
+        ;
+
+        
+    
+    
+            marker_db4ba00d9ddd4eff00f300c25023830f.bindTooltip(
+                `<div>
+                     Mumbai Coastal Zone — MEDIUM ZONE
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_db4ba00d9ddd4eff00f300c25023830f.setIcon(icon_ccd47c9a117c08d84a60cf106f411eb5);
+            
+    
+            var circle_67859c61d921bfd86aee947e4b145c18 = L.circle(
+                [23.1793, 88.5679],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFA500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 35000, "stroke": true, "weight": 2}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+        var popup_49c2d2056fb6331cc10cfe5ab90d5589 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_009ee840789b34399fc8bea4b7494bae = $(`<div id="html_009ee840789b34399fc8bea4b7494bae" style="width: 100.0%; height: 100.0%;">                 <div style='font-family:Arial; min-width:200px;'>                     <b style='font-size:14px;'>West Bengal Bangladesh Border</b><br>                     <hr style='margin:4px 0;'>                     <b>Risk Level:</b>                     <span style='color:orange;'>                         MEDIUM ZONE                     </span><br>                     <b>Radius:</b> 35 KM<br>                     <b>Details:</b> Infiltration risk zone                 </div>                 </div>`)[0];
+                popup_49c2d2056fb6331cc10cfe5ab90d5589.setContent(html_009ee840789b34399fc8bea4b7494bae);
+            
+        
+
+        circle_67859c61d921bfd86aee947e4b145c18.bindPopup(popup_49c2d2056fb6331cc10cfe5ab90d5589)
+        ;
+
+        
+    
+    
+            var marker_3c746029f15a78880d23b26cbacfb5be = L.marker(
+                [23.1793, 88.5679],
+                {
+}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+            var icon_71de3cc39f0189d427701ae08fdbb0d9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_18c1434fd723fa570c28d01bb16a69f9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_823312cf57a13d44c5e2ab741b4e7e20 = $(`<div id="html_823312cf57a13d44c5e2ab741b4e7e20" style="width: 100.0%; height: 100.0%;">West Bengal Bangladesh Border</div>`)[0];
+                popup_18c1434fd723fa570c28d01bb16a69f9.setContent(html_823312cf57a13d44c5e2ab741b4e7e20);
+            
+        
+
+        marker_3c746029f15a78880d23b26cbacfb5be.bindPopup(popup_18c1434fd723fa570c28d01bb16a69f9)
+        ;
+
+        
+    
+    
+            marker_3c746029f15a78880d23b26cbacfb5be.bindTooltip(
+                `<div>
+                     West Bengal Bangladesh Border — MEDIUM ZONE
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3c746029f15a78880d23b26cbacfb5be.setIcon(icon_71de3cc39f0189d427701ae08fdbb0d9);
+            
+    
+            var circle_7b6ff13f05d34405810e725ce8b5230c = L.circle(
+                [25.467, 90.395],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00AA00", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 30000, "stroke": true, "weight": 2}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+        var popup_1acfb73fc65bb2858cf96537b1ee94ed = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_33b3ec0f79852d7817766018ab357c5c = $(`<div id="html_33b3ec0f79852d7817766018ab357c5c" style="width: 100.0%; height: 100.0%;">                 <div style='font-family:Arial; min-width:200px;'>                     <b style='font-size:14px;'>Meghalaya Bangladesh Border</b><br>                     <hr style='margin:4px 0;'>                     <b>Risk Level:</b>                     <span style='color:green;'>                         SAFE ZONE                     </span><br>                     <b>Radius:</b> 30 KM<br>                     <b>Details:</b> Monitored border - Low risk                 </div>                 </div>`)[0];
+                popup_1acfb73fc65bb2858cf96537b1ee94ed.setContent(html_33b3ec0f79852d7817766018ab357c5c);
+            
+        
+
+        circle_7b6ff13f05d34405810e725ce8b5230c.bindPopup(popup_1acfb73fc65bb2858cf96537b1ee94ed)
+        ;
+
+        
+    
+    
+            var marker_ed27b8d71073b6afe3f9ed65cbd1343b = L.marker(
+                [25.467, 90.395],
+                {
+}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+            var icon_9abdf08e2b0825d10a1911d5299dc62c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ce858c218a23f6e49a114ba04dfc2527 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3d2aa6ae31b3f9065453497935d6207c = $(`<div id="html_3d2aa6ae31b3f9065453497935d6207c" style="width: 100.0%; height: 100.0%;">Meghalaya Bangladesh Border</div>`)[0];
+                popup_ce858c218a23f6e49a114ba04dfc2527.setContent(html_3d2aa6ae31b3f9065453497935d6207c);
+            
+        
+
+        marker_ed27b8d71073b6afe3f9ed65cbd1343b.bindPopup(popup_ce858c218a23f6e49a114ba04dfc2527)
+        ;
+
+        
+    
+    
+            marker_ed27b8d71073b6afe3f9ed65cbd1343b.bindTooltip(
+                `<div>
+                     Meghalaya Bangladesh Border — SAFE ZONE
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ed27b8d71073b6afe3f9ed65cbd1343b.setIcon(icon_9abdf08e2b0825d10a1911d5299dc62c);
+            
+    
+            var circle_842b29917893dd648132a1c920a36d10 = L.circle(
+                [34.0837, 74.7973],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.25, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 60000, "stroke": true, "weight": 2}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+        var popup_fe679ae8dcb4123b4f108b08b8cf59fc = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_9d652c7a99a4e878a8afbc03a5511fc6 = $(`<div id="html_9d652c7a99a4e878a8afbc03a5511fc6" style="width: 100.0%; height: 100.0%;">                 <div style='font-family:Arial; min-width:200px;'>                     <b style='font-size:14px;'>Kashmir Valley</b><br>                     <hr style='margin:4px 0;'>                     <b>Risk Level:</b>                     <span style='color:red;'>                         DANGER ZONE                     </span><br>                     <b>Radius:</b> 60 KM<br>                     <b>Details:</b> Active insurgency - Maximum alert                 </div>                 </div>`)[0];
+                popup_fe679ae8dcb4123b4f108b08b8cf59fc.setContent(html_9d652c7a99a4e878a8afbc03a5511fc6);
+            
+        
+
+        circle_842b29917893dd648132a1c920a36d10.bindPopup(popup_fe679ae8dcb4123b4f108b08b8cf59fc)
+        ;
+
+        
+    
+    
+            var marker_528b123f49cba986a49576df7d27b38a = L.marker(
+                [34.0837, 74.7973],
+                {
+}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+            var icon_25283bf6ebb92241ee494aa20cafd3a4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_17f6c1e6cc3a70dbbd94bc6d7fb04247 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7045cf5f845db938c1816f4cc5a82191 = $(`<div id="html_7045cf5f845db938c1816f4cc5a82191" style="width: 100.0%; height: 100.0%;">Kashmir Valley</div>`)[0];
+                popup_17f6c1e6cc3a70dbbd94bc6d7fb04247.setContent(html_7045cf5f845db938c1816f4cc5a82191);
+            
+        
+
+        marker_528b123f49cba986a49576df7d27b38a.bindPopup(popup_17f6c1e6cc3a70dbbd94bc6d7fb04247)
+        ;
+
+        
+    
+    
+            marker_528b123f49cba986a49576df7d27b38a.bindTooltip(
+                `<div>
+                     Kashmir Valley — DANGER ZONE
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_528b123f49cba986a49576df7d27b38a.setIcon(icon_25283bf6ebb92241ee494aa20cafd3a4);
+            
+    
+            var circle_54e5db35d43913b836a5b9b4cd8abce4 = L.circle(
+                [24.6637, 93.9063],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFA500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 45000, "stroke": true, "weight": 2}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+        var popup_e6e2fda8d51b79dc8b48c2fbc0a2d0ce = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_80401e6fd33a0dc993d80e263d7b2673 = $(`<div id="html_80401e6fd33a0dc993d80e263d7b2673" style="width: 100.0%; height: 100.0%;">                 <div style='font-family:Arial; min-width:200px;'>                     <b style='font-size:14px;'>Manipur - Northeast</b><br>                     <hr style='margin:4px 0;'>                     <b>Risk Level:</b>                     <span style='color:orange;'>                         MEDIUM ZONE                     </span><br>                     <b>Radius:</b> 45 KM<br>                     <b>Details:</b> Internal conflict zone                 </div>                 </div>`)[0];
+                popup_e6e2fda8d51b79dc8b48c2fbc0a2d0ce.setContent(html_80401e6fd33a0dc993d80e263d7b2673);
+            
+        
+
+        circle_54e5db35d43913b836a5b9b4cd8abce4.bindPopup(popup_e6e2fda8d51b79dc8b48c2fbc0a2d0ce)
+        ;
+
+        
+    
+    
+            var marker_8ac9d3e170aceadacd76a68b93b392ee = L.marker(
+                [24.6637, 93.9063],
+                {
+}
+            ).addTo(map_587ba974ec5d8dbbc49597c343c890f0);
+        
+    
+            var icon_121a1aad10d49be8d46b48b1df73d86e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0fda6888e1c835d88c7b6456988bf12c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d7814fe2c01b2518392047f6c7dcb96b = $(`<div id="html_d7814fe2c01b2518392047f6c7dcb96b" style="width: 100.0%; height: 100.0%;">Manipur - Northeast</div>`)[0];
+                popup_0fda6888e1c835d88c7b6456988bf12c.setContent(html_d7814fe2c01b2518392047f6c7dcb96b);
+            
+        
+
+        marker_8ac9d3e170aceadacd76a68b93b392ee.bindPopup(popup_0fda6888e1c835d88c7b6456988bf12c)
+        ;
+
+        
+    
+    
+            marker_8ac9d3e170aceadacd76a68b93b392ee.bindTooltip(
+                `<div>
+                     Manipur - Northeast — MEDIUM ZONE
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8ac9d3e170aceadacd76a68b93b392ee.setIcon(icon_121a1aad10d49be8d46b48b1df73d86e);
+            
+</script>
+</html>

@@ -1,0 +1,39 @@
+<div style="max-width:680px">
+  <h2 class="sr-only">Reference note for entering values into the three AI threat-detection features</h2>
+
+  <div style="background:var(--surface-1); border-radius:12px; padding:1rem 1.25rem; margin-bottom:12px;">
+    <p style="font-weight:500; font-size:15px; margin:0 0 4px;">1. GPR anomaly detection</p>
+    <p style="font-size:13px; color:var(--text-secondary); margin:0 0 10px;">Comma-separated numbers, minimum 5 values</p>
+    <table style="width:100%; font-size:13px; border-collapse:collapse;">
+      <tr><td style="color:var(--text-secondary); padding:4px 0;">Normal range</td><td style="text-align:right; padding:4px 0;">2 to 6</td></tr>
+      <tr><td style="color:var(--text-secondary); padding:4px 0;">Anomaly (mine) spike</td><td style="text-align:right; padding:4px 0;">12 to 25</td></tr>
+      <tr><td style="color:var(--text-secondary); padding:4px 0;">How many spikes</td><td style="text-align:right; padding:4px 0;">1 to 2 out of the set</td></tr>
+    </table>
+    <p style="font-size:12px; color:var(--text-muted); margin:8px 0 0;">Example: 4,6,8,9,5 · or 2,3,2,4,3,2,15,3,2</p>
+  </div>
+
+  <div style="background:var(--surface-1); border-radius:12px; padding:1rem 1.25rem; margin-bottom:12px;">
+    <p style="font-weight:500; font-size:15px; margin:0 0 4px;">2. UGV safe route</p>
+    <p style="font-size:13px; color:var(--text-secondary); margin:0 0 10px;">Grid rows, one per line, comma-separated</p>
+    <table style="width:100%; font-size:13px; border-collapse:collapse;">
+      <tr><td style="color:var(--text-secondary); padding:4px 0;">Cell values</td><td style="text-align:right; padding:4px 0;">0 (safe) or 1 (mine)</td></tr>
+      <tr><td style="color:var(--text-secondary); padding:4px 0;">Grid size</td><td style="text-align:right; padding:4px 0;">4x4 to 8x8 recommended</td></tr>
+      <tr><td style="color:var(--text-secondary); padding:4px 0;">Row and column index</td><td style="text-align:right; padding:4px 0;">0 to (grid size - 1)</td></tr>
+      <tr><td style="color:var(--text-secondary); padding:4px 0;">Start / End format</td><td style="text-align:right; padding:4px 0;">row,col</td></tr>
+      <tr><td style="color:var(--text-secondary); padding:4px 0;">Enemy vehicle format</td><td style="text-align:right; padding:4px 0;">row,col (one per line)</td></tr>
+    </table>
+    <p style="font-size:12px; color:var(--text-muted); margin:8px 0 0;">Example grid: 5 rows of 0,0,0,0,0 with a couple of 1s placed inside. Start 0,0 &rarr; End 4,4</p>
+  </div>
+
+  <div style="background:var(--surface-1); border-radius:12px; padding:1rem 1.25rem;">
+    <p style="font-weight:500; font-size:15px; margin:0 0 4px;">3. Digital minefield marking (DBSCAN)</p>
+    <p style="font-size:13px; color:var(--text-secondary); margin:0 0 10px;">x,y coordinates, one point per line</p>
+    <table style="width:100%; font-size:13px; border-collapse:collapse;">
+      <tr><td style="color:var(--text-secondary); padding:4px 0;">Coordinate range</td><td style="text-align:right; padding:4px 0;">0 to 10 (any scale works)</td></tr>
+      <tr><td style="color:var(--text-secondary); padding:4px 0;">Points per cluster</td><td style="text-align:right; padding:4px 0;">3 or more, close together</td></tr>
+      <tr><td style="color:var(--text-secondary); padding:4px 0;">Closeness within a cluster</td><td style="text-align:right; padding:4px 0;">within about 0.3 of each other</td></tr>
+      <tr><td style="color:var(--text-secondary); padding:4px 0;">Distance between clusters</td><td style="text-align:right; padding:4px 0;">5 or more apart</td></tr>
+    </table>
+    <p style="font-size:12px; color:var(--text-muted); margin:8px 0 0;">Example: 1,1 / 1.2,1.1 / 1.1,1.3 and 8,8 / 8.2,8.1 / 8.1,7.9</p>
+  </div>
+</div>

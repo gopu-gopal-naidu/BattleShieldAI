@@ -1,0 +1,103 @@
+[
+  {
+    "type": "UNIFORM_DETECTION",
+    "label": "FRIENDLY",
+    "confidence_pct": 94.0,
+    "alert_color": "green",
+    "action": "CLEAR",
+    "timestamp": "2026-05-09 01:15:34"
+  },
+  {
+    "type": "UNIFORM_DETECTION",
+    "label": "FRIENDLY",
+    "confidence_pct": 94.0,
+    "alert_color": "green",
+    "action": "CLEAR",
+    "timestamp": "2026-05-09 01:15:40"
+  },
+  {
+    "type": "UNIFORM_DETECTION",
+    "label": "FRIENDLY",
+    "confidence_pct": 94.0,
+    "alert_color": "green",
+    "action": "CLEAR",
+    "timestamp": "2026-05-09 01:15:43"
+  },
+  {
+    "type": "VEHICLE_DETECTION",
+    "label": "CIVILIAN_VEHICLE",
+    "confidence_pct": 52.0,
+    "action": "ALLOW",
+    "timestamp": "2026-05-09 01:15:50"
+  },
+  {
+    "type": "VEHICLE_DETECTION",
+    "label": "CIVILIAN_VEHICLE",
+    "confidence_pct": 52.0,
+    "action": "ALLOW",
+    "timestamp": "2026-05-09 01:15:59"
+  },
+  {
+    "type": "THERMAL_DETECTION",
+    "label": "SINGLE_HUMAN",
+    "confidence_pct": 80.0,
+    "action": "ALERT",
+    "timestamp": "2026-05-09 01:16:14"
+  },
+  {
+    "type": "UNIFORM_DETECTION",
+    "label": "FRIENDLY",
+    "confidence_pct": 54.0,
+    "alert_color": "green",
+    "action": "CLEAR",
+    "timestamp": "2026-05-09 01:16:44"
+  },
+  {
+    "type": "UNIFORM_DETECTION",
+    "label": "FRIENDLY",
+    "confidence_pct": 54.0,
+    "alert_color": "green",
+    "action": "CLEAR",
+    "timestamp": "2026-05-09 01:16:57"
+  },
+  {
+    "type": "UNIFORM_DETECTION",
+    "label": "FRIENDLY",
+    "confidence_pct": 65.0,
+    "alert_color": "green",
+    "action": "CLEAR",
+    "timestamp": "2026-05-16 00:30:41"
+  },
+  {
+    "type": "UNIFORM_DETECTION",
+    "label": "CIVILIAN",
+    "confidence_pct": 89.0,
+    "alert_color": "blue",
+    "action": "CLEAR",
+    "timestamp": "2026-05-16 00:30:57"
+  },
+  {
+    "type": "UNIFORM_DETECTION",
+    "label": "CIVILIAN",
+    "confidence_pct": 89.0,
+    "alert_color": "blue",
+    "action": "CLEAR",
+    "timestamp": "2026-05-16 00:31:08"
+  },
+  {
+    "type": "UNIFORM_DETECTION",
+    "label": "CIVILIAN",
+    "confidence_pct": 91.0,
+    "alert_color": "blue",
+    "action": "CLEAR",
+    "timestamp": "2026-05-16 00:31:18"
+  },
+  {
+    "type": "UNIFORM_DETECTION",
+    "label": "CIVILIAN",
+    "confidence_pct": 91.0,
+    "alert_color": "blue",
+    "action": "CLEAR",
+    "timestamp": "2026-05-16 00:31:49"
+  }
+]
