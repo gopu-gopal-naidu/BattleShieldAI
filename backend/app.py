@@ -2,6 +2,9 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 import pickle
 import numpy as np
+import secrets
+import time
+import hmac
 from sklearn.ensemble import IsolationForest
 from heatmap_astar import build_risk_grid, astar_safe_path, latlon_to_grid, grid_to_latlon, THREATS, START, GOAL
 from predictive_threat import fit_and_predict, predicted_risk_grid, get_dashboard_alerts, HISTORY
@@ -89,7 +92,7 @@ def vitals():
                     'AT_RISK':  round(float(proba[1]) * 100, 1),
                     'CRITICAL': round(float(proba[2]) * 100, 1),
                 },
-                'issues':          issues,
+                'issues':          issu,
                 'recommendation':  rec,
                 'duty_status':     duty,
                 'commander_alert': label != 'HEALTHY',
@@ -135,6 +138,50 @@ def predicted_threats():
     grid = predicted_risk_grid(pred_lat, pred_lon, pred_sev)
     alerts = get_dashboard_alerts(grid)
     return jsonify({"predicted_center": {"lat": pred_lat, "lon": pred_lon, "severity": pred_sev}, "alerts": alerts})
+# ---------------- OTP ----------------
+otp_store = {}          # { purpose: {"otp": "123456", "expires": time, "tries": 0} }
+OTP_VALIDITY = 5 * 60   # 5 నిమిషాలు
+MAX_TRIES = 5
+
+def make_otp():
+    return str(secrets.randbelow(900000) + 100000)
+
+@app.route('/api/send-otp', methods=['POST'])
+def send_otp():
+    d = request.json or {}
+    purpose = d.get('purpose', 'login')
+    if purpose not in ('login', 'reset'):
+        return jsonify({'ok': False, 'error': 'Invalid purpose'}), 400
+
+    otp = make_otp()
+    otp_store[purpose] = {'otp': otp, 'expires': time.time() + OTP_VALIDITY, 'tries': 0}
+
+    # SMS లేకుండా టెస్ట్: OTP టెర్మినల్‌లో కనిపిస్తుంది
+    print(f"\n>>> OTP ({purpose}): {otp}\n")
+    return jsonify({'ok': True})
+
+@app.route('/api/verify-otp', methods=['POST'])
+def verify_otp():
+    d = request.json or {}
+    purpose = d.get('purpose', 'login')
+    entered = str(d.get('otp', ''))
+    rec = otp_store.get(purpose)
+
+    if not rec or time.time() > rec['expires']:
+        otp_store.pop(purpose, None)
+        return jsonify({'ok': False, 'error': 'OTP గడువు ముగిసింది'})
+
+    rec['tries'] += 1
+    if rec['tries'] > MAX_TRIES:
+        otp_store.pop(purpose, None)
+        return jsonify({'ok': False, 'error': 'చాలా ప్రయత్నాలు, మళ్ళీ OTP అడగండి'})
+
+    if not hmac.compare_digest(rec['otp'], entered):
+        return jsonify({'ok': False, 'error': 'తప్పు OTP'})
+
+    otp_store.pop(purpose, None)   # ఒకసారి వాడాక చెల్లదు
+    return jsonify({'ok': True})
+# -------------- OTP END --------------
 
 if __name__ == '__main__':
     print('=' * 45)

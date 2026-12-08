@@ -2295,40 +2295,175 @@ function saveCredentials(creds) {
 
 function LoginScreen(props) {
   var onLogin = props.onLogin;
+  var [step, setStep] = useState("creds"); // creds | otp | reset
   var [username, setUsername] = useState("");
   var [password, setPassword] = useState("");
+  var [otp, setOtp] = useState("");
+  var [newPassword, setNewPassword] = useState("");
+  var [confirmPassword, setConfirmPassword] = useState("");
   var [error, setError] = useState("");
+  var [info, setInfo] = useState("");
+  var [loading, setLoading] = useState(false);
 
+  function callApi(path, body) {
+    return fetch(API + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }).then(function(r){ return r.json(); });
+  }
+
+  function requestOtp(purpose, nextStep) {
+    setLoading(true); setError(""); setInfo("");
+    callApi("/api/send-otp", { purpose: purpose })
+      .then(function(d){
+        setLoading(false);
+        if (d.ok) { setOtp(""); setStep(nextStep); setInfo("OTP sent to your registered phone."); }
+        else setError(d.error || "Could not send OTP.");
+      })
+      .catch(function(){
+        setLoading(false);
+        setError("Backend not reachable — run: python app.py");
+      });
+  }
+
+  // 1) username + password సరిచూసి, OTP పంపడం
   function handleSubmit(e) {
     if (e && e.preventDefault) e.preventDefault();
     var creds = getCredentials();
     if (username === creds.username && password === creds.password) {
-      setError("");
-      onLogin();
+      requestOtp("login", "otp");
     } else {
+      setInfo("");
       setError("Invalid username or password.");
     }
   }
+
+  // 2) లాగిన్ OTP వెరిఫై
+  function handleVerifyLogin(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (otp.length !== 6) { setError("Enter the 6-digit OTP."); return; }
+    setLoading(true); setError("");
+    callApi("/api/verify-otp", { purpose: "login", otp: otp })
+      .then(function(d){
+        setLoading(false);
+        if (d.ok) onLogin();
+        else setError(d.error || "Wrong OTP.");
+      })
+      .catch(function(){ setLoading(false); setError("Backend not reachable."); });
+  }
+
+  // 3) Forgot password: OTP పంపడం
+  function handleForgot() {
+    requestOtp("reset", "reset");
+  }
+
+  // 4) Forgot password: OTP + కొత్త పాస్‌వర్డ్
+  function handleReset(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (otp.length !== 6) { setError("Enter the 6-digit OTP."); return; }
+    if (!newPassword.trim()) { setError("New password cannot be empty."); return; }
+    if (newPassword !== confirmPassword) { setError("Passwords do not match."); return; }
+    setLoading(true); setError("");
+    callApi("/api/verify-otp", { purpose: "reset", otp: otp })
+      .then(function(d){
+        setLoading(false);
+        if (d.ok) {
+          var creds = getCredentials();
+          saveCredentials({ username: creds.username, password: newPassword.trim() });
+          setNewPassword(""); setConfirmPassword(""); setOtp(""); setPassword("");
+          setStep("creds");
+          setInfo("Password updated. Please login with your new password.");
+        } else {
+          setError(d.error || "Wrong OTP.");
+        }
+      })
+      .catch(function(){ setLoading(false); setError("Backend not reachable."); });
+  }
+
+  function backToLogin() {
+    setStep("creds"); setOtp(""); setError(""); setInfo("");
+  }
+
+  var linkBtn = { background:"none", border:"none", color:C.primary, cursor:"pointer", fontSize:"12px", fontFamily:font, padding:0, fontWeight:600 };
 
   return (
     <div style={{minHeight:"100vh", background:C.bg, fontFamily:font, display:"flex", alignItems:"center", justifyContent:"center"}}>
       <div style={{background:C.surface, border:"1px solid "+C.border, borderRadius:"16px", padding:"36px", width:"100%", maxWidth:"380px"}}>
         <div style={{textAlign:"center", marginBottom:"24px"}}>
           <div style={{fontSize:"22px", fontWeight:800, color:C.text}}>BattleShield AI</div>
-          <div style={{fontSize:"11.5px", color:C.textFaint, marginTop:"4px", letterSpacing:"0.06em"}}>TACTICAL MILITARY OPERATIONS DASHBOARD</div>
+          <div style={{fontSize:"11.5px", color:C.textFaint, marginTop:"4px", letterSpacing:"0.06em"}}>
+            {step==="creds" ? "TACTICAL MILITARY OPERATIONS DASHBOARD" : step==="otp" ? "TWO-STEP VERIFICATION" : "RESET PASSWORD"}
+          </div>
         </div>
-        <form onSubmit={handleSubmit}>
-          <div style={{marginBottom:"14px"}}>
-            <label style={styles.label}>Username</label>
-            <input style={styles.input} value={username} onChange={function(e){ setUsername(e.target.value); }} placeholder="Enter username" autoFocus />
-          </div>
-          <div style={{marginBottom:"14px"}}>
-            <label style={styles.label}>Password</label>
-            <input style={styles.input} type="password" value={password} onChange={function(e){ setPassword(e.target.value); }} placeholder="Enter password" />
-          </div>
-          {error && <div style={{color:C.critical, fontSize:"12px", marginBottom:"12px"}}>{error}</div>}
-          <button type="submit" style={Object.assign({}, styles.btn("primary"), {width:"100%", padding:"11px"})}>Login</button>
-        </form>
+
+        {info && <div style={{color:C.healthy, fontSize:"12px", marginBottom:"12px", background:C.healthyBg, padding:"8px 10px", borderRadius:"8px"}}>{info}</div>}
+
+        {step==="creds" && (
+          <form onSubmit={handleSubmit}>
+            <div style={{marginBottom:"14px"}}>
+              <label style={styles.label}>Username</label>
+              <input style={styles.input} value={username} onChange={function(e){ setUsername(e.target.value); }} placeholder="Enter username" autoFocus />
+            </div>
+            <div style={{marginBottom:"14px"}}>
+              <label style={styles.label}>Password</label>
+              <input style={styles.input} type="password" value={password} onChange={function(e){ setPassword(e.target.value); }} placeholder="Enter password" />
+            </div>
+            {error && <div style={{color:C.critical, fontSize:"12px", marginBottom:"12px"}}>{error}</div>}
+            <button type="submit" disabled={loading} style={Object.assign({}, styles.btn("primary"), {width:"100%", padding:"11px"})}>
+              {loading ? "Sending OTP..." : "Login"}
+            </button>
+            <div style={{textAlign:"center", marginTop:"14px"}}>
+              <button type="button" style={linkBtn} onClick={handleForgot}>Forgot password?</button>
+            </div>
+          </form>
+        )}
+
+        {step==="otp" && (
+          <form onSubmit={handleVerifyLogin}>
+            <div style={{marginBottom:"14px"}}>
+              <label style={styles.label}>Enter 6-digit OTP</label>
+              <input style={Object.assign({}, styles.input, {letterSpacing:"6px", textAlign:"center", fontSize:"18px", fontFamily:mono})}
+                value={otp} maxLength={6} inputMode="numeric" autoFocus placeholder="••••••"
+                onChange={function(e){ setOtp(e.target.value.replace(/\D/g, "")); }} />
+            </div>
+            {error && <div style={{color:C.critical, fontSize:"12px", marginBottom:"12px"}}>{error}</div>}
+            <button type="submit" disabled={loading} style={Object.assign({}, styles.btn("primary"), {width:"100%", padding:"11px"})}>
+              {loading ? "Verifying..." : "Verify & Login"}
+            </button>
+            <div style={{display:"flex", justifyContent:"space-between", marginTop:"14px"}}>
+              <button type="button" style={linkBtn} onClick={function(){ requestOtp("login", "otp"); }}>Resend OTP</button>
+              <button type="button" style={linkBtn} onClick={backToLogin}>Back</button>
+            </div>
+          </form>
+        )}
+
+        {step==="reset" && (
+          <form onSubmit={handleReset}>
+            <div style={{marginBottom:"12px"}}>
+              <label style={styles.label}>Enter 6-digit OTP</label>
+              <input style={Object.assign({}, styles.input, {letterSpacing:"6px", textAlign:"center", fontSize:"18px", fontFamily:mono})}
+                value={otp} maxLength={6} inputMode="numeric" autoFocus placeholder="••••••"
+                onChange={function(e){ setOtp(e.target.value.replace(/\D/g, "")); }} />
+            </div>
+            <div style={{marginBottom:"12px"}}>
+              <label style={styles.label}>New Password</label>
+              <input style={styles.input} type="password" value={newPassword} onChange={function(e){ setNewPassword(e.target.value); }} placeholder="Enter new password" />
+            </div>
+            <div style={{marginBottom:"14px"}}>
+              <label style={styles.label}>Confirm New Password</label>
+              <input style={styles.input} type="password" value={confirmPassword} onChange={function(e){ setConfirmPassword(e.target.value); }} placeholder="Re-enter new password" />
+            </div>
+            {error && <div style={{color:C.critical, fontSize:"12px", marginBottom:"12px"}}>{error}</div>}
+            <button type="submit" disabled={loading} style={Object.assign({}, styles.btn("primary"), {width:"100%", padding:"11px"})}>
+              {loading ? "Updating..." : "Reset Password"}
+            </button>
+            <div style={{display:"flex", justifyContent:"space-between", marginTop:"14px"}}>
+              <button type="button" style={linkBtn} onClick={function(){ requestOtp("reset", "reset"); }}>Resend OTP</button>
+              <button type="button" style={linkBtn} onClick={backToLogin}>Back to login</button>
+            </div>
+          </form>
+        )}
       </div>
     </div>
   );
@@ -2424,7 +2559,7 @@ var deployedSoldiers = soldiers.filter(function(s){ return s.deployed; });
 
   return (    <div style={styles.app}>
 <style>{"* { box-sizing:border-box; } body { margin:0; } ::-webkit-scrollbar { width:6px; } ::-webkit-scrollbar-thumb { background:"+C.borderStrong+"; border-radius:3px; } button:hover { filter:brightness(0.96); } button:disabled { opacity:0.6; cursor:not-allowed; }"}</style>
-<div style={{backgroundImage:"url("+armyLogo+")", backgroundRepeat:"no-repeat", backgroundPosition:"center center", backgroundSize:"380px", filter:"grayscale(60%)", opacity:0.10, position:"fixed", top:0, left:0, right:0, bottom:0, pointerEvents:"none", zIndex:0}}></div>f
+<div style={{backgroundImage:"url("+armyLogo+")", backgroundRepeat:"no-repeat", backgroundPosition:"center center", backgroundSize:"380px", filter:"grayscale(60%)", opacity:0.10, position:"fixed", top:0, left:0, right:0, bottom:0, pointerEvents:"none", zIndex:0}}></div>
 <div style={{background:"linear-gradient(135deg, #1A2F1E 0%, #24401F 60%, #1A2F1E 100%)", borderBottom:"3px solid #D4AF37", padding:"16px 28px", display:"flex", alignItems:"center", justifyContent:"space-between", position:"sticky", top:0, zIndex:100, flexWrap:"wrap", gap:"12px"}}>
         <div style={{display:"flex", alignItems:"center", gap:"14px"}}>
 <img src={armyLogo} alt="Indian Army" style={{width:"48px", height:"48px", objectFit:"contain", flexShrink:0, filter:"drop-shadow(0 0 4px rgba(212,175,55,0.5))"}} />
