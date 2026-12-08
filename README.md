@@ -60,4 +60,4 @@ Soldier data, threat alerts, and some live feeds are simulated for demonstration
 
 ## Author
 
-Gopal Naidu
+G Gopala Rao
